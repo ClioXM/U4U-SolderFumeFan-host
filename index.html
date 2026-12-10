@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>焊烟风扇</title>
+<style>
+/* 在手机上按小程序的 750rpx 设计缩放，桌面端限制内容宽度。 */
+:root { --rpx: clamp(.45px, .133333vw, .56px); color-scheme: light; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #f2f2f7; color: #202432; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; }
+button, input { font: inherit; }
+button { appearance: none; border: 0; cursor: pointer; }
+button:disabled { cursor: default; }
+:where(button, input):focus-visible { outline: 2px solid #5856d6; outline-offset: 3px; }
+.page-shell { width: 100%; max-width: 680px; margin: 0 auto; padding-left: max(calc(28 * var(--rpx)), env(safe-area-inset-left)); padding-right: max(calc(28 * var(--rpx)), env(safe-area-inset-right)); padding-top: calc(28 * var(--rpx) + env(safe-area-inset-top)); }
+body { font-size: calc(28 * var(--rpx)); }
+.page-shell { padding-bottom: calc(calc(56 * var(--rpx)) + env(safe-area-inset-bottom)); }
+.hero { padding: calc(30 * var(--rpx)) calc(10 * var(--rpx)) calc(34 * var(--rpx)); }
+.title { margin: calc(12 * var(--rpx)) 0 calc(20 * var(--rpx)); font-size: calc(46 * var(--rpx)); font-weight: 700; }
+.connection { display: flex; align-items: center; color: #656b7c; font-size: calc(25 * var(--rpx)); }
+.dot { flex-shrink: 0; width: calc(14 * var(--rpx)); height: calc(14 * var(--rpx)); margin-right: calc(12 * var(--rpx)); background: #9da2b1; border-radius: 50%; }
+.dot.online { background: #25ac72; }
+.card { background: #fff; padding: calc(28 * var(--rpx)); margin-bottom: calc(24 * var(--rpx)); border-radius: calc(24 * var(--rpx)); }
+.section-title { font-size: calc(31 * var(--rpx)); font-weight: 650; margin-top: 0; margin-bottom: calc(14 * var(--rpx)); }
+.hint { font-size: calc(24 * var(--rpx)); color: #7b8191; line-height: 1.65; margin: calc(12 * var(--rpx)) 0 calc(20 * var(--rpx)); }
+.card button { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; min-height: calc(62 * var(--rpx)); margin: 0 auto; padding: calc(8 * var(--rpx)) calc(20 * var(--rpx)); font-size: calc(26 * var(--rpx)); border-radius: calc(16 * var(--rpx)); color: #4f53a5; background: #eeeeff; line-height: 1.5; }
+.card button.primary { background: #5856d6; color: #fff; }
+.card button[disabled] { background: #f1f2f5; color: #b2b5c2; }
+.banner { border-radius: calc(18 * var(--rpx)); margin-bottom: calc(18 * var(--rpx)); padding: calc(22 * var(--rpx)); font-size: calc(25 * var(--rpx)); line-height: 1.6; word-break: break-all; }
+.error { color: #b2482b; background: #fff0e5; }
+.state-row { display: flex; justify-content: space-between; gap: calc(14 * var(--rpx)); align-items: center; padding: calc(22 * var(--rpx)) 0; border-top: 1px solid #f0f1f5; }
+.state-row > span:last-child { color: #5856a6; }
+.tabs { display: flex; padding: calc(6 * var(--rpx)); margin-bottom: calc(20 * var(--rpx)); border-radius: calc(18 * var(--rpx)); background: #e8e7f2; }
+.tab { padding-inline: 2px; background: transparent; flex: 1 1 0; min-width: 0; text-align: center; padding: calc(14 * var(--rpx)) 0; color: #555569; font-size: calc(26 * var(--rpx)); }
+.tab.selected { background: #fff; color: #4947b6; border-radius: calc(14 * var(--rpx)); font-weight: 600; }
+.packet { border-top: 1px solid #ededf4; padding: calc(16 * var(--rpx)) 0; }
+.packet-head { display: flex; justify-content: space-between; align-items: center; gap: calc(12 * var(--rpx)); font-size: calc(24 * var(--rpx)); color: #555376; margin-bottom: calc(6 * var(--rpx)); }
+.packet-text { line-height: 1.6; }
+.eyebrow { color: #6864bc; font-size: calc(22 * var(--rpx)); font-weight: 600; letter-spacing: calc(2 * var(--rpx)); }
+.device-id { color: #7b8191; font-size: calc(24 * var(--rpx)); word-break: break-all; }
+.card button.setting-picker { justify-content: space-between; gap: calc(14 * var(--rpx)); padding: calc(22 * var(--rpx)) 0; border-radius: 0; background: transparent; color: inherit; font-size: inherit; line-height: inherit; text-align: left; }
+.state-row > span:last-child { text-align: right; }
+.state-row > :first-child { min-width: 0; }
+.state-row > :last-child { overflow-wrap: anywhere; }
+.setting-picker:disabled { opacity: .6; }
+.card button.loading::before { content: ""; width: 1em; height: 1em; margin-right: .55em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .card button.loading::before { animation: none; } }
+.slider { --fill: 0%; display: block; appearance: none; width: calc(100% - 2 * 12px); height: 28px; margin: 4px 12px 8px; background: transparent; cursor: pointer; }
+.slider:disabled { opacity: .55; cursor: default; }
+.slider::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: linear-gradient(to right, #5856d6 var(--fill), #e4e2fa var(--fill)); }
+.slider::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -9px; border-radius: 50%; background: #5856d6; }
+.slider::-moz-range-track { height: 2px; border-radius: 2px; background: #e4e2fa; }
+.slider::-moz-range-progress { height: 2px; border-radius: 2px; background: #5856d6; }
+.slider::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #5856d6; }
+dialog { width: min(100%, 680px); max-width: 100%; max-height: 85vh; margin: auto auto 0; padding: 0 0 env(safe-area-inset-bottom); color: #202432; border: 0; border-radius: 12px 12px 0 0; background: #fff; }
+dialog::backdrop { background: rgb(0 0 0 / 60%); }
+.picker-actions { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ededf4; }
+.picker-actions button { min-height: 48px; padding: 0 16px; background: #fff; color: #656b7c; }
+.picker-actions button:last-child { color: #07a25c; }
+.picker-wheel { --row-height: 34px; position: relative; }
+.picker-wheel::before { content: ""; position: absolute; inset: 40% 16px; border-block: 1px solid #e5e5e5; pointer-events: none; }
+.picker-options { height: calc(5 * var(--row-height)); overflow-y: auto; overscroll-behavior: contain; overflow-anchor: none; scrollbar-width: none; scroll-snap-type: y mandatory; padding: calc(2 * var(--row-height)) 16px; }
+.picker-options::-webkit-scrollbar { display: none; }
+.picker-option { display: block; position: relative; cursor: pointer; text-align: center; scroll-snap-align: center; }
+.picker-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.picker-option span { display: grid; place-items: center; height: var(--row-height); color: #7b8191; }
+.picker-option input:checked + span { color: #202432; }
+.picker-option input:focus-visible + span { outline: 2px solid #5856d6; outline-offset: -2px; }
+
+/* 宽屏沿用手机端视觉样式，在空间足够时展开控制面板。 */
+@media (min-width: 920px) {
+  .page-shell {
+    max-width: 1200px;
+    padding-inline: clamp(24px, 3.2vw, 40px);
+    padding-top: calc(24px + env(safe-area-inset-top));
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 24px;
+    padding: 13px 2px 22px;
+  }
+
+  .eyebrow { grid-column: 1; }
+  .title { grid-column: 1; margin: 0; font-size: 34px; line-height: 1.2; }
+  .connection {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    min-height: 36px;
+    padding: 7px 14px;
+    border: 1px solid #e7e6f0;
+    border-radius: 999px;
+    background: #fff;
+  }
+
+  .tabs { margin-bottom: 16px; padding: 4px; }
+  .tab { padding: 10px 8px; }
+  .tab:not(.selected):hover { color: #4947b6; }
+
+  .card {
+    padding: 22px;
+    border: 1px solid #eae9f2;
+    border-radius: 16px;
+    box-shadow: 0 2px 5px rgb(32 36 50 / 3%);
+  }
+
+  .section-title { margin-bottom: 14px; font-size: 18px; line-height: 1.35; }
+  .card button { min-height: 36px; }
+
+  #control-live {
+    display: grid;
+    grid-template-columns: minmax(268px, 0.9fr) minmax(0, 1.6fr);
+    align-items: start;
+    gap: 16px;
+  }
+
+  .status-card, .settings-card { min-width: 0; }
+  .status-card .state-row { min-height: 44px; padding-block: 10px; }
+  #toggle-running { margin-top: 10px; }
+  .settings-card > .state-row { padding-block: 8px; }
+  .settings-card .slider { margin-block: 0 6px; }
+
+  #settings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(14px, 2vw, 24px);
+  }
+
+  #settings .setting-picker { min-height: 40px; padding: 8px 4px; gap: 8px; }
+  #settings .setting-picker > :last-child { max-width: 55%; flex-shrink: 0; }
+  #settings .setting-picker:hover:not(:disabled) { background: #f6f5fb; }
+
+  #calibration { margin-top: 4px; }
+  #calibration button { width: auto; min-width: 190px; margin: 2px 0 0; }
+  #calibration-hint { margin-bottom: 0; }
+
+  #search, #control-empty {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 24px;
+  }
+
+  #search .section-title { grid-column: 1; margin: 0; }
+  #search-action { grid-column: 2; grid-row: 1 / span 2; }
+  #search-action, #control-empty button { width: auto; min-width: 136px; }
+  #search-hint, #control-empty .hint { margin: 0; }
+  #devices { grid-column: 1 / -1; }
+  #devices:empty { display: none; }
+
+  .packet {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 24px;
+    padding: 11px 0;
+  }
+
+  .packet-head { margin: 0; }
+  .packet-text { overflow-wrap: anywhere; }
+}
+</style>
+</head>
+<body>
+<main class="page-shell">
+  <header class="hero">
+    <div class="eyebrow">SolderFumeFan</div>
+    <h1 class="title">焊烟风扇</h1>
+    <div class="connection" role="status"><span class="dot" aria-hidden="true"></span><span id="connection">请在风扇机身菜单中开启蓝牙</span></div>
+  </header>
+  <div class="tabs" role="tablist" aria-label="焊烟风扇">
+    <button class="tab selected" type="button" role="tab" id="tab-search" aria-controls="search" aria-selected="true" data-tab="search">蓝牙搜索</button>
+    <button class="tab" type="button" role="tab" id="tab-control" aria-controls="control" aria-selected="false" tabindex="-1" data-tab="control">风扇控制</button>
+    <button class="tab" type="button" role="tab" id="tab-serial" aria-controls="serial" aria-selected="false" tabindex="-1" data-tab="serial">串口数据</button>
+  </div>
+  <div id="error" class="banner error" role="alert" hidden></div>
+  <section id="search" role="tabpanel" aria-labelledby="tab-search" class="card">
+    <h2 class="section-title">附近蓝牙设备</h2>
+    <button id="search-action" class="primary" type="button">搜索设备</button>
+    <div id="search-hint" class="hint">暂无扫描结果</div>
+    <div id="devices"></div>
+  </section>
+  <section id="control" role="tabpanel" aria-labelledby="tab-control" hidden>
+    <div id="control-empty" class="card">
+      <div class="hint">连接风扇后可查看状态和调整设置。</div>
+      <button type="button" data-tab="search">前往蓝牙搜索</button>
+    </div>
+    <div id="control-live" hidden>
+      <div class="card status-card">
+        <h2 id="running" class="section-title">运行状态</h2>
+        <div id="delay" class="hint" hidden></div>
+        <div class="state-row"><span>实际风量 / 当前上限</span><span id="effective"></span></div>
+        <div class="state-row"><span>风扇 1</span><span id="fan-1"></span></div>
+        <div class="state-row"><span>风扇 2</span><span id="fan-2"></span></div>
+        <div class="state-row"><span>输入电压</span><span id="voltage"></span></div>
+        <div class="state-row"><span>温度 / 堵转</span><span id="protection"></span></div>
+        <button id="toggle-running" class="primary" type="button">启动风扇</button>
+      </div>
+      <div class="card settings-card">
+        <h2 class="section-title">风扇设置</h2>
+        <div class="state-row"><label for="airflow">设定风量</label><span id="airflow-value"></span></div>
+        <input id="airflow" class="slider" type="range" min="10" max="100">
+        <div id="settings"></div>
+        <div id="calibration" class="state-row calibration" hidden><button id="calibrate" type="button"></button></div>
+        <div id="calibration-hint" class="hint" hidden>请保持两个传感器窗口无遮挡约 3 秒。</div>
+      </div>
+    </div>
+  </section>
+  <section id="serial" role="tabpanel" aria-labelledby="tab-serial" class="card" hidden>
+    <h2 class="section-title">串口通信记录</h2>
+    <div id="serial-hint" class="hint">连接风扇后，这里会显示发送的命令和风扇回复。</div>
+    <div id="packets"></div>
+  </section>
+</main>
+<dialog id="picker" aria-label="风扇设置">
+  <form id="picker-form" method="dialog">
+    <div class="picker-actions"><button id="picker-cancel" type="button">取消</button><button type="submit">确定</button></div>
+    <div class="picker-wheel"><div id="picker-options" class="picker-options" role="radiogroup"></div></div>
+  </form>
+</dialog>
+<script>
+"use strict";
+
+const protocol = (() => {
+const HEADER = [0xa5, 0x5a];
+const VERSION = 1;
+const MAX_PAYLOAD = 32;
+const FRAME_OVERHEAD = 8;
+const operations = Object.freeze({
+    getParameter: 0x01,
+    setParameter: 0x02,
+    getSettings: 0x03,
+    setSettings: 0x04,
+    getStatus: 0x05,
+    setRunning: 0x06,
+    coverCalibration: 0x07,
+});
+
+const resultMessages = {
+    1: '数据长度与协议不符。',
+    2: '设备固件不支持此命令。',
+    3: '设备固件不支持此参数。',
+    4: '参数超出设备允许的范围。',
+    5: '设备写入闪存失败。',
+    6: '设备保护已阻止启动，请查看风扇屏幕。',
+    7: '设备正在关闭蓝牙。',
+    8: '机身正在操作或延时停机，请稍后重试。',
+    9: '设置写入过于频繁，请稍后重试。',
+    10: '设置存储忙。若持续提示，请在机身菜单保存一次有变化的设置，或重新上电后再试。',
+};
+
+class DeviceError extends Error {
+    constructor(result) {
+        super(resultMessages[result] ?? `设备返回错误 ${result}。`);
+        this.name = 'DeviceError';
+        this.result = result;
+    }
+}
+
+function crc16(bytes) {
+    let crc = 0xffff;
+    for (const byte of bytes) {
+        crc ^= byte << 8;
+        for (let bit = 0; bit < 8; bit++) {
+            crc = (crc & 0x8000 ? (crc << 1) ^ 0x1021 : crc << 1) & 0xffff;
+        }
+    }
+    return crc;
+}
+
+function isByte(value) {
+    return Number.isInteger(value) && value >= 0 && value <= 0xff;
+}
+
+function encodeFrame(sequence, operation, payload = []) {
+    if (!isByte(sequence) || sequence === 0 || !isByte(operation) ||
+        payload.length > MAX_PAYLOAD || !Array.from(payload).every(isByte)) {
+        throw new RangeError('协议帧参数无效。');
+    }
+
+    const frame = new Uint8Array(FRAME_OVERHEAD + payload.length);
+    frame.set([...HEADER, VERSION, sequence, operation, payload.length]);
+    frame.set(payload, 6);
+    const crc = crc16(frame.subarray(2, -2));
+    frame[frame.length - 2] = crc & 0xff;
+    frame[frame.length - 1] = crc >> 8;
+    return frame;
+}
+
+class FrameDecoder {
+    constructor() { this.buffer = []; }
+
+    reset() {
+        this.buffer.length = 0;
+    }
+
+    push(bytes) {
+        const frames = [];
+        for (const byte of bytes) {
+            this.buffer.push(byte);
+            this.parse(frames);
+        }
+        return frames;
+    }
+
+    parse(frames) {
+        const buffer = this.buffer;
+        while (buffer.length > 0) {
+            // 检查每个候选帧头，保留末尾可能属于下一通知的帧头字节。
+            if (buffer[0] !== HEADER[0] || (buffer.length >= 2 && buffer[1] !== HEADER[1])) {
+                buffer.shift();
+                continue;
+            }
+            if (buffer.length < 6) return;
+            if (buffer[2] !== VERSION || buffer[3] === 0 || buffer[5] > MAX_PAYLOAD) {
+                buffer.shift();
+                continue;
+            }
+
+            const length = FRAME_OVERHEAD + buffer[5];
+            if (buffer.length < length) return;
+            const crc = buffer[length - 2] | (buffer[length - 1] << 8);
+            if (crc16(buffer.slice(2, length - 2)) !== crc) {
+                buffer.shift();
+                continue;
+            }
+
+            frames.push({
+                sequence: buffer[3],
+                operation: buffer[4],
+                payload: Uint8Array.from(buffer.slice(6, length - 2)),
+            });
+            buffer.splice(0, length);
+        }
+    }
+}
+
+function decodeStatus(payload) {
+    if (payload.length !== 26 && payload.length !== 27) throw new Error('设备返回的状态长度无效。');
+    const view = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
+    const millivolts = view.getUint32(10, true);
+    const temp1 = view.getInt16(22, true);
+    const temp2 = view.getInt16(24, true);
+    return {
+        calibrationState: payload[26] ?? null,
+        running: payload[0] !== 0,
+        effectiveAirflow: payload[1],
+        maxAirflow: payload[2],
+        offDelayRemaining: payload[3],
+        stallMask: payload[4],
+        voltageState: payload[5],
+        thermalState: payload[6],
+        pwm1: payload[7],
+        pwm2: payload[8],
+        gestureMask: payload[9],
+        millivolts: millivolts === 0xffffffff ? null : millivolts,
+        rpm1: view.getUint32(14, true),
+        rpm2: view.getUint32(18, true),
+        temp1: temp1 === -32768 ? null : temp1 / 10,
+        temp2: temp2 === -32768 ? null : temp2 / 10,
+    };
+}
+
+function errorMessage(error) {
+  const codes = {
+    10000: "蓝牙尚未初始化，请重新搜索", 10001: "蓝牙不可用，请开启手机蓝牙并检查微信权限",
+    10002: "未找到设备，请重新搜索", 10003: "连接失败，请检查设备是否被其他手机占用",
+    10004: "未找到蓝牙服务", 10005: "未找到蓝牙特征", 10006: "蓝牙已断开，请重新连接",
+    10007: "特征不支持此操作", 10008: "蓝牙通信失败，请重连后重试",
+    10009: "手机系统不支持 BLE", 10012: "连接超时，请靠近设备后重试",
+    10013: "设备编号无效，请重新搜索", 1509008: "蓝牙权限未开启，请检查微信权限",
+  };
+  return codes[error.errCode] || error.message || error.errMsg || "蓝牙操作失败";
+}
+
+return { DEVICE_NAME: "SolderFumeFan", operations, DeviceError, encodeFrame, FrameDecoder, decodeStatus, errorMessage };
+})();
+
+const BleClient = (() => {
+const same = (a, b) => String(a || "").toUpperCase() === String(b || "").toUpperCase();
+const shortUuid = (uuid, short) => same(uuid, short) || same(uuid, `0000${short}-0000-1000-8000-00805F9B34FB`);
+
+class BleClient {
+  constructor(api, handlers = {}) {
+    this.api = api;
+    this.handlers = handlers;
+    this.generation = 0;
+    this.tail = Promise.resolve();
+    this.sequence = 0;
+    this.reader = new protocol.FrameDecoder();
+    this.onValue = (event) => {
+      if (!this.link || !same(event.deviceId, this.link.deviceId) || !same(event.serviceId, this.link.serviceId) || !same(event.characteristicId, this.link.notifyId)) return;
+      for (const frame of this.reader.push(new Uint8Array(event.value))) this.receive(frame);
+    };
+    this.onConnection = (event) => {
+      if (this.deviceId && same(event.deviceId, this.deviceId) && !event.connected) this.invalidate("设备已断开，请重新连接");
+    };
+    this.onAdapter = (event) => {
+      if (!event.available) {
+        this.stopScan();
+        this.invalidate("手机蓝牙不可用，请开启蓝牙后重新连接");
+      }
+    };
+    this.onFound = (event) => { if (this.scanning) this.emit("devices", event.devices || []); };
+    api.onBLECharacteristicValueChange(this.onValue);
+    api.onBLEConnectionStateChange(this.onConnection);
+    api.onBluetoothAdapterStateChange(this.onAdapter);
+    api.onBluetoothDeviceFound(this.onFound);
+  }
+
+  emit(name, value) { if (!this.disposed && !this.disposing && this.handlers[name]) this.handlers[name](value); }
+
+  call(name, options = {}, timeout = 8000) {
+    return new Promise((resolve, reject) => {
+      const timer = timeout && setTimeout(() => reject(new Error(`${name} 超时，请重试`)), timeout);
+      const done = (callback) => (result) => { clearTimeout(timer); callback(result); };
+      try { this.api[name](Object.assign({}, options, { success: done(resolve), fail: done(reject) })); }
+      catch (error) { clearTimeout(timer); reject(error); }
+    });
+  }
+
+  async scan() {
+    if (this.disposed || this.disposing || this.closing || this.deviceId || this.scanning) return;
+    const generation = this.generation;
+    this.scanning = true;
+    this.emit("scanning", true);
+    try {
+      await this.call("openBluetoothAdapter");
+      this.assert(generation);
+      if (!this.scanning) return;
+      await this.call("startBluetoothDevicesDiscovery", { allowDuplicatesKey: true }, 0);
+      if (generation !== this.generation || !this.scanning || this.disposed) {
+        await this.stopScan();
+        return;
+      }
+      const result = await this.call("getBluetoothDevices");
+      if (this.scanning) this.emit("devices", result.devices || []);
+      if (this.scanning && generation === this.generation && !this.disposed) {
+        this.scanTimer = setTimeout(() => this.stopScan(), 15000);
+      }
+    } catch (error) { await this.stopScan(); throw error; }
+  }
+
+  async stopScan() {
+    clearTimeout(this.scanTimer);
+    this.scanning = false;
+    this.emit("scanning", false);
+    await this.call("stopBluetoothDevicesDiscovery").catch(() => {});
+  }
+
+  assert(generation) {
+    if (this.disposed || generation !== this.generation) throw new Error("连接已取消或断开");
+  }
+
+  connect(deviceId) {
+    if (this.connecting || this.disposing || this.disposed) return Promise.reject(new Error("上次连接操作尚未结束，请稍后重试"));
+    this.connecting = this.connectDevice(deviceId).finally(() => { this.connecting = null; });
+    return this.connecting;
+  }
+
+  async connectDevice(deviceId) {
+    if (this.closing) await this.closing;
+    if (this.deviceId || this.disposed) throw new Error("请先断开当前设备");
+    const generation = ++this.generation;
+    this.deviceId = deviceId;
+    this.ready = false;
+    this.reader.reset();
+    const step = async (name, options) => {
+      const result = await this.call(name, options);
+      this.assert(generation);
+      return result;
+    };
+    try {
+      await this.stopScan();
+      this.assert(generation);
+      await step("openBluetoothAdapter");
+      await this.call("createBLEConnection", { deviceId, timeout: 10000 }, 12000);
+      if (this.disposed || generation !== this.generation) {
+        await this.call("closeBLEConnection", { deviceId }).catch(() => {});
+        this.assert(generation);
+      }
+      const result = await step("getBLEDeviceServices", { deviceId });
+      const service = result.services.find((s) => shortUuid(s.uuid, "FFF0"));
+      if (!service) throw new Error("未找到风扇服务 FFF0");
+      const { characteristics } = await step("getBLEDeviceCharacteristics", { deviceId, serviceId: service.uuid });
+      const rx = characteristics.find((c) => shortUuid(c.uuid, "FFF1") && (c.properties.notify || c.properties.indicate));
+      const tx = characteristics.find((c) => shortUuid(c.uuid, "FFF2") && (c.properties.write || c.properties.writeNoResponse));
+      if (!rx || !tx) throw new Error("风扇缺少 FFF1 通知或 FFF2 写入特征");
+      this.link = { deviceId, serviceId: service.uuid, notifyId: rx.uuid, writeId: tx.uuid, writeType: tx.properties.write ? "write" : "writeNoResponse" };
+      await step("notifyBLECharacteristicValueChange", { deviceId, serviceId: service.uuid, characteristicId: rx.uuid, state: true, type: rx.properties.notify ? "notification" : "indication" });
+      this.extended = true;
+      const settings = await this.getSettings();
+      const status = await this.getStatus();
+      this.assert(generation);
+      this.ready = true;
+      return { settings, status };
+    } catch (error) {
+      if (generation === this.generation) this.invalidate(protocol.errorMessage(error));
+      await this.call("closeBLEConnection", { deviceId }).catch(() => {});
+      throw error;
+    }
+  }
+
+  receive(frame) {
+    this.emit("traffic", { direction: "RX", frame });
+    const pending = this.pending;
+    if (!pending || pending.sequence !== frame.sequence || pending.operation !== frame.operation) return;
+    this.pending = null;
+    clearTimeout(pending.timer);
+    const data = frame.payload;
+    if (!data.length) pending.reject(new Error("应答缺少结果码"));
+    else if (data[0]) pending.reject(new protocol.DeviceError(data[0]));
+    else if (data.length !== pending.length + 1) pending.reject(new Error("设备应答长度错误"));
+    else pending.resolve(data.subarray(1));
+  }
+
+  async getStatus() {
+    if (this.extended) {
+      try { return protocol.decodeStatus(await this.request(protocol.operations.getStatus, [2], 27)); }
+      catch (error) {
+        if (!(error instanceof protocol.DeviceError) || error.result !== 1) throw error;
+        this.extended = false;
+      }
+    }
+    return protocol.decodeStatus(await this.request(protocol.operations.getStatus, [], 26));
+  }
+
+  async getSettings() {
+    return Array.from(await this.request(protocol.operations.getSettings, [], 12));
+  }
+
+  async setParameter(id, value) {
+    const generation = this.generation;
+    const write = () => this.request(protocol.operations.setParameter, [id, value], 2);
+    let result;
+    try { result = await write(); }
+    catch (error) {
+      // 固件明确回复写入间隔过短时，本次写入未执行。
+      if (!(error instanceof protocol.DeviceError) || error.result !== 9) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 120));
+      this.assert(generation);
+      result = await write();
+    }
+    if (result[0] !== id) throw new Error("设备返回的参数编号不符");
+    return result[1];
+  }
+
+  request(operation, payload, length) {
+    const generation = this.generation;
+    const task = this.tail.then(async () => {
+      this.assert(generation);
+      if (!this.link || this.closing) throw new Error("蓝牙未连接或正在断开");
+      this.sequence = this.sequence % 255 + 1;
+      const frame = protocol.encodeFrame(this.sequence, operation, payload);
+      this.reader.reset();
+      let pending;
+      const response = new Promise((resolve, reject) => {
+        pending = { resolve, reject, sequence: this.sequence, operation: operation | 0x80, length };
+        pending.timer = setTimeout(() => {
+          if (this.pending === pending) {
+            const id = this.deviceId;
+            this.invalidate("设备应答超时，执行结果未知；请重连并查询状态");
+            if (id) this.call("closeBLEConnection", { deviceId: id }).catch(() => {});
+          }
+        }, 3000);
+        this.pending = pending;
+      });
+      // 在写入阶段也处理 Promise 拒绝，防止断线或写入超时导致未处理拒绝。
+      response.catch(() => {});
+      try {
+        const link = this.link;
+        this.emit("traffic", { direction: "TX", frame: { operation, sequence: this.sequence, payload } });
+        for (let offset = 0; offset < frame.length; offset += 20) {
+          const value = frame.slice(offset, offset + 20).buffer;
+          this.assert(generation);
+          await this.call("writeBLECharacteristicValue", { deviceId: link.deviceId, serviceId: link.serviceId, characteristicId: link.writeId, writeType: link.writeType, value }, 3000);
+        }
+      } catch (error) {
+        clearTimeout(pending.timer);
+        if (this.pending === pending) this.pending = null;
+        pending.reject(error);
+        if (generation === this.generation) {
+          const id = this.deviceId;
+          this.invalidate("写入失败，执行结果未知；请重连并查询状态");
+          if (id) this.call("closeBLEConnection", { deviceId: id }).catch(() => {});
+        }
+        throw error;
+      }
+      return response;
+    });
+    this.tail = task.catch(() => {});
+    return task;
+  }
+
+  invalidate(reason) {
+    this.generation += 1;
+    if (this.pending) {
+      clearTimeout(this.pending.timer);
+      this.pending.reject(new Error(reason));
+      this.pending = null;
+    }
+    this.link = null;
+    this.deviceId = "";
+    this.ready = false;
+    this.reader.reset();
+    this.emit("disconnected", reason);
+  }
+
+  disconnect() {
+    if (this.closing) return this.closing;
+    const deviceId = this.deviceId;
+    this.closing = Promise.resolve().then(async () => {
+      this.invalidate("已断开连接");
+      await this.stopScan();
+      if (deviceId) await this.call("closeBLEConnection", { deviceId }).catch(() => {});
+    }).finally(() => { this.closing = null; });
+    return this.closing;
+  }
+
+  async dispose() {
+    this.disposing = true;
+    await this.disconnect();
+    this.disposed = true;
+    [
+      ["offBLECharacteristicValueChange", this.onValue], ["offBLEConnectionStateChange", this.onConnection],
+      ["offBluetoothAdapterStateChange", this.onAdapter], ["offBluetoothDeviceFound", this.onFound],
+    ].forEach(([name, callback]) => { if (this.api[name]) this.api[name](callback); });
+    // 适配器由微信全局共享，只移除本实例的监听，避免影响随后打开的页面。
+  }
+}
+
+return BleClient;
+})();
+
+// 将小程序的蓝牙适配器调用转到浏览器的设备选择器和 GATT。
+class BrowserBluetooth {
+  constructor() {
+    this.bluetooth = navigator.bluetooth;
+    this.selected = null;
+    this.connection = null;
+    this.chooser = null;
+  }
+
+  unsupported() {
+    if (!window.isSecureContext) return "请通过 HTTPS 或 localhost 打开此页面，再搜索蓝牙设备。";
+    if (!this.bluetooth || typeof this.bluetooth.requestDevice !== "function") {
+      return "此浏览器不支持 Web Bluetooth。请使用支持蓝牙的 Chrome 或 Edge。";
+    }
+    return "";
+  }
+
+  async complete(options, operation) {
+    try { options.success(await operation()); }
+    catch (error) { options.fail(error); }
+  }
+
+  openBluetoothAdapter(options) {
+    const message = this.unsupported();
+    if (message) options.fail(new Error(message));
+    else options.success({});
+  }
+
+  startBluetoothDevicesDiscovery(options) {
+    return this.complete(options, async () => {
+      if (this.chooser) throw new Error("请先关闭浏览器中已打开的蓝牙设备选择窗口。");
+      this.selected = null;
+      const chooser = { stopped: false };
+      this.chooser = chooser;
+      try {
+        const device = await this.bluetooth.requestDevice({
+          filters: [{ name: protocol.DEVICE_NAME }],
+          optionalServices: [0xfff0],
+        });
+        if (!chooser.stopped) this.selected = device;
+      } catch (error) {
+        if (chooser.stopped) return;
+        if (error.name === "NotFoundError") throw new Error("未选择风扇。请确认机身已开启蓝牙，再重新搜索。");
+        if (error.name === "SecurityError" || error.name === "NotAllowedError") {
+          throw new Error("浏览器未授予蓝牙访问权限，请检查权限后重试。");
+        }
+        throw error;
+      } finally {
+        this.chooser = null;
+      }
+    });
+  }
+
+  stopBluetoothDevicesDiscovery(options) {
+    if (this.chooser) this.chooser.stopped = true;
+    options.success({});
+  }
+
+  getBluetoothDevices(options) {
+    const device = this.selected;
+    options.success({ devices: device ? [{ deviceId: device.id, name: device.name || protocol.DEVICE_NAME }] : [] });
+  }
+
+  createBLEConnection(options) {
+    return this.complete(options, async () => {
+      const device = this.selected;
+      if (!device || options.deviceId !== device.id) throw new Error("未找到已选择的风扇，请重新搜索。");
+      const link = { device, characteristics: new Map() };
+      link.onDisconnect = () => {
+        if (this.connection !== link) return;
+        this.release(link);
+        if (this.connectionListener) this.connectionListener({ deviceId: device.id, connected: false });
+      };
+      this.connection = link;
+      device.addEventListener("gattserverdisconnected", link.onDisconnect);
+      link.server = await device.gatt.connect();
+      if (this.connection !== link) {
+        if (!this.connection || this.connection.device.id !== device.id) link.server.disconnect();
+        throw new Error("连接已取消或断开");
+      }
+    });
+  }
+
+  release(link) {
+    this.connection = null;
+    link.device.removeEventListener("gattserverdisconnected", link.onDisconnect);
+    if (link.notification) link.notification.removeEventListener("characteristicvaluechanged", link.onValue);
+  }
+
+  closeBLEConnection(options) {
+    const link = this.connection;
+    if (link && link.device.id === options.deviceId) {
+      this.release(link);
+      link.device.gatt.disconnect();
+    }
+    options.success({});
+  }
+
+  getBLEDeviceServices(options) {
+    return this.complete(options, async () => {
+      const link = this.connection;
+      try { link.service = await link.server.getPrimaryService(0xfff0); }
+      catch (error) {
+        if (error.name === "NotFoundError") throw new Error("未找到风扇服务 FFF0");
+        throw error;
+      }
+      return { services: [{ uuid: link.service.uuid }] };
+    });
+  }
+
+  getBLEDeviceCharacteristics(options) {
+    return this.complete(options, async () => {
+      const link = this.connection;
+      const characteristics = await link.service.getCharacteristics();
+      for (const characteristic of characteristics) link.characteristics.set(characteristic.uuid, characteristic);
+      return { characteristics: characteristics.map((characteristic) => ({
+        uuid: characteristic.uuid,
+        properties: {
+          notify: characteristic.properties.notify,
+          indicate: characteristic.properties.indicate,
+          write: characteristic.properties.write,
+          writeNoResponse: characteristic.properties.writeWithoutResponse,
+        },
+      })) };
+    });
+  }
+
+  notifyBLECharacteristicValueChange(options) {
+    return this.complete(options, async () => {
+      const link = this.connection;
+      const characteristic = link.characteristics.get(options.characteristicId);
+      link.notification = characteristic;
+      link.onValue = (event) => {
+        if (this.connection !== link || !this.valueListener) return;
+        const value = event.target.value;
+        this.valueListener({
+          deviceId: options.deviceId,
+          serviceId: options.serviceId,
+          characteristicId: options.characteristicId,
+          value: value.buffer.slice(value.byteOffset, value.byteOffset + value.byteLength),
+        });
+      };
+      characteristic.addEventListener("characteristicvaluechanged", link.onValue);
+      await characteristic.startNotifications();
+    });
+  }
+
+  writeBLECharacteristicValue(options) {
+    return this.complete(options, async () => {
+      const characteristic = this.connection.characteristics.get(options.characteristicId);
+      const method = options.writeType === "write" ? "writeValueWithResponse" : "writeValueWithoutResponse";
+      if (typeof characteristic[method] === "function") await characteristic[method](options.value);
+      else await characteristic.writeValue(options.value);
+    });
+  }
+
+  onBLECharacteristicValueChange(listener) { this.valueListener = listener; }
+  offBLECharacteristicValueChange() { this.valueListener = null; }
+  onBLEConnectionStateChange(listener) { this.connectionListener = listener; }
+  offBLEConnectionStateChange() { this.connectionListener = null; }
+  // 浏览器只返回用户选择的设备，无持续广播和适配器状态事件。
+  onBluetoothAdapterStateChange() {}
+  onBluetoothDeviceFound() {}
+}
+
+const wx = new BrowserBluetooth();
+const page = (() => {
+const { DEVICE_NAME, operations, decodeStatus, DeviceError, errorMessage } = protocol;
+
+const toggle = ["关闭", "开启"];
+const sensitivity = ["低", "高"];
+const settings = [
+  { id: 2, label: "风扇模式", options: ["手动", "全速"] },
+  { id: 3, label: "启用风扇", options: ["双风扇", "风扇 1", "风扇 2"] },
+  { id: 4, label: "延时停机", options: toggle },
+  { id: 5, label: "停机延时", options: ["15 秒", "30 秒", "45 秒", "60 秒"], values: [15, 30, 45, 60] },
+  { id: 6, label: "堵转保护", options: toggle },
+  { id: 7, label: "堵转灵敏度", options: sensitivity },
+  { id: 8, label: "手势控制", options: toggle },
+  { id: 9, label: "启动手势", options: ["左到右", "右到左"] },
+  { id: 10, label: "手势灵敏度", options: sensitivity },
+  { id: 11, label: "屏幕动画", options: ["自适应", "粒子", "汇聚", "速度线", "矩阵扫描", "数字波浪", "收缩"], values: [0, 1, 2, 3, 4, 6, 7] },
+  { id: 12, label: "机身蓝牙", options: toggle },
+];
+const calibration = ["待校准", "采样中", "已保存", "传感器通信失败", "波动过大或饱和", "保存失败", "已取消", "存储忙"];
+const voltage = ["正常", "限风量 75%", "限风量 50%", "禁止启动", "无有效读数"];
+const thermal = ["无有效读数", "正常", "过温"];
+
+function parameterText(id, value) {
+  if (id === 1) return value === undefined ? "设定风量" : "设定风量 " + value + "%";
+  const field = settings.find((item) => item.id === id);
+  if (!field) return "参数 " + id;
+  if (value === undefined) return field.label;
+  const index = field.values ? field.values.indexOf(value) : value;
+  return field.label + " " + (field.options[index] || value);
+}
+
+function describeFrame(frame, reply) {
+  const op = frame.operation & 127;
+  const names = ["", "读取参数", "保存参数", "读取全部设置", "保存全部设置", "读取运行状态", "风扇启停", "盖板校准"];
+  const name = names[op] || "命令 " + op;
+  if (reply && !frame.payload.length) return name + "：应答缺少结果码";
+  if (reply && frame.payload[0]) return name + "：" + new DeviceError(frame.payload[0]).message;
+  const data = reply ? frame.payload.slice(1) : frame.payload;
+  switch (op) {
+    case operations.getParameter:
+    case operations.setParameter:
+      return name + "：" + parameterText(data[0], data[1]);
+    case operations.getSettings:
+    case operations.setSettings:
+      return data.length ? Array.from(data, (v, i) => parameterText(i + 1, v)).join("，") : name;
+    case operations.getStatus: {
+      if (!reply) return name;
+      if (data.length !== 26 && data.length !== 27) return "运行状态应答长度异常";
+      const status = decodeStatus(data);
+      return (status.running ? "运行中" : "已停止") + "，实际风量 " + status.effectiveAirflow +
+        "%，双风扇转速 " + status.rpm1 + " / " + status.rpm2 + " RPM";
+    }
+    case operations.setRunning: return reply ? (data[0] ? "风扇运行中" : "风扇已停止") : (data[0] ? "启动风扇" : "停止风扇");
+    case operations.coverCalibration: return reply ? "盖板校准：" + (calibration[data[0]] || "未知状态") : (data[0] ? "开始盖板校准" : "取消盖板校准");
+    default: return name;
+  }
+}
+
+return {
+  data: {
+    tab: "search", tabs: [{ id: "search", label: "蓝牙搜索" }, { id: "control", label: "风扇控制" }, { id: "serial", label: "串口数据" }],
+    packets: [], devices: [], deviceName: DEVICE_NAME, scanning: false, connecting: false, connected: false, busy: false,
+    message: "请在风扇机身菜单中开启蓝牙", error: "", rows: [], status: null,
+  },
+
+  onLoad() {
+    this.history = [];
+    this.packetId = 0;
+    this.client = new BleClient(wx, {
+      traffic: (packet) => this.recordPacket(packet),
+      scanning: (scanning) => this.patch({ scanning }),
+      devices: (devices) => {
+        if (!this.visible || !this.client.scanning || this.data.connecting) return;
+        const nearby = new Map(this.data.devices.map((device) => [device.deviceId, device]));
+        for (const device of devices) {
+          if (!device.deviceId) continue;
+          const old = nearby.get(device.deviceId) || {};
+          const isFan = device.name === DEVICE_NAME || device.localName === DEVICE_NAME || old.isFan;
+          const rssi = Number.isFinite(device.RSSI) ? device.RSSI : old.rssi;
+          nearby.set(device.deviceId, { deviceId: device.deviceId, isFan: Boolean(isFan),
+            name: isFan ? DEVICE_NAME : device.localName || device.name || old.name || "未命名设备",
+            rssi: rssi == null ? -127 : rssi, signal: rssi == null || rssi === -127 ? "" : rssi + " dBm" });
+        }
+        const list = Array.from(nearby.values()).sort((a, b) => b.rssi - a.rssi);
+        this.patch({ devices: list });
+        const fan = list.find((device) => device.isFan);
+        if (fan) this.connect(fan.deviceId);
+      },
+      disconnected: (message) => {
+        clearInterval(this.timer);
+        this.patch({ message, connected: false, busy: false, status: null, rows: [] });
+      },
+    });
+  },
+  onShow() { this.visible = true; },
+  onHide() { this.visible = false; this.disconnect(); },
+  onUnload() { this.unloaded = true; clearInterval(this.timer); this.client.dispose(); },
+  patch(values) { if (!this.unloaded) this.setData(values); },
+
+  switchTab(event) {
+    const tab = event.currentTarget.dataset.tab;
+    this.patch(tab === "serial" ? { tab, packets: this.history.slice() } : { tab });
+  },
+  recordPacket({ direction, frame }) {
+    const now = new Date();
+    const time = [now.getHours(), now.getMinutes(), now.getSeconds()]
+      .map((n) => ("0" + n).slice(-2)).join(":") + "." + ("00" + now.getMilliseconds()).slice(-3);
+    const text = describeFrame(frame, direction === "RX");
+    this.history.unshift({ id: ++this.packetId, time, direction, text });
+    if (this.history.length > 100) this.history.pop();
+    if (this.data.tab === "serial") this.patch({ packets: this.history.slice() });
+  },
+
+  async scan() {
+    if (this.client.closing || this.client.connecting || this.data.connected || this.data.scanning) return;
+    this.patch({ devices: [], message: "搜索结束后可再次搜索", error: "" });
+    try { await this.client.scan(); }
+    catch (error) { this.patch({ error: errorMessage(error) }); }
+  },
+  stopScan() { this.client.stopScan(); },
+  disconnect() { return this.client.disconnect(); },
+
+  async connect(deviceId) {
+    this.patch({ connecting: true, message: "正在连接风扇并读取状态", error: "" });
+    try {
+      const { settings: values, status } = await this.client.connect(deviceId);
+      if (!this.visible || !this.client.ready) return;
+      this.showSettings(values);
+      this.showStatus(status);
+      this.patch({ connected: true, message: "已连接", tab: this.data.tab === "search" ? "control" : this.data.tab });
+      this.timer = setInterval(() => this.refresh(), 1500);
+    } catch (error) {
+      if (this.visible) this.patch({ error: errorMessage(error) });
+    } finally { this.patch({ connecting: false }); }
+  },
+
+  showSettings(values) {
+    this.savedSettings = values.slice();
+    const rows = settings.map((field) => {
+      const value = values[field.id - 1];
+      const index = field.values ? field.values.indexOf(value) : value;
+      return Object.assign({}, field, { index, display: field.options[index] || "未知" });
+    });
+    this.patch({ rows, airflow: values[0], airflowMax: values[1] === 1 ? 120 : 100 });
+  },
+  showStatus(status) {
+    const temp = (t) => t === null ? "—" : t.toFixed(1) + " °C";
+    this.patch({
+      status, volts: status.millivolts === null ? "—" : (status.millivolts / 1000).toFixed(2) + " V",
+      temperatures: [temp(status.temp1), temp(status.temp2)],
+      protection: [voltage[status.voltageState], thermal[status.thermalState]],
+      stalls: ["正常", "风扇 1 堵转", "风扇 2 堵转", "双风扇堵转"][status.stallMask],
+      calibrationText: calibration[status.calibrationState] || "不可用",
+    });
+  },
+  async refresh() {
+    if (!this.client.ready || this.polling || this.data.busy) return;
+    this.polling = true;
+    try { this.showStatus(await this.client.getStatus()); }
+    catch (error) { if (this.visible) this.patch({ error: errorMessage(error) }); }
+    finally { this.polling = false; }
+  },
+  async act(action, refreshStatus = true) {
+    if (!this.client.ready || this.data.busy) return;
+    this.patch({ busy: true, error: "" });
+    try {
+      await action();
+      if (refreshStatus && this.client.ready) this.showStatus(await this.client.getStatus());
+    } catch (error) { if (this.visible) this.patch({ error: errorMessage(error) }); }
+    finally { this.patch({ busy: false }); }
+  },
+  toggleRunning() {
+    return this.act(() => this.client.request(operations.setRunning, [this.data.status.running ? 0 : 1], 1));
+  },
+  calibrate() {
+    return this.act(() => this.client.request(operations.coverCalibration, [this.data.status.calibrationState === 1 ? 0 : 1], 1));
+  },
+  setAirflow(event) { return this.save(1, Number(event.detail.value)); },
+  changeSetting(event) {
+    const row = this.data.rows[event.currentTarget.dataset.index];
+    const index = Number(event.detail.value);
+    return this.save(row.id, row.values ? row.values[index] : index);
+  },
+  save(id, value) {
+    return this.act(async () => {
+      const values = this.savedSettings.slice();
+      if (values[id - 1] === value) return;
+      let saved;
+      try { saved = await this.client.setParameter(id, value); }
+      catch (error) {
+        this.showSettings(values);
+        throw error;
+      }
+      values[id - 1] = saved;
+      if (id === 2 && saved === 0) values[0] = Math.min(values[0], 100);
+      this.showSettings(values);
+      if (id === 12 && saved === 0) await this.disconnect();
+      if (id === 2 && this.client.ready) {
+        try { this.showSettings(await this.client.getSettings()); }
+        catch (error) { throw new Error("模式已保存，重新读取设置失败：" + errorMessage(error)); }
+      }
+    }, false);
+  },
+};
+})();
+
+const find = (id) => document.getElementById(id);
+const searchAction = find("search-action");
+const slider = find("airflow");
+const picker = find("picker");
+const pickerOptions = find("picker-options");
+const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+let pickerIndex = -1;
+let settingButtons = [];
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function text(id, value) { find(id).textContent = value; }
+
+function renderDevices(devices) {
+  find("devices").replaceChildren(...devices.map((device) => {
+    const row = element("div", "state-row");
+    const name = element("div", "", device.name);
+    name.append(element("div", "device-id", device.deviceId));
+    row.append(name, element("span", "", device.signal));
+    return row;
+  }));
+}
+
+function renderStatus(data) {
+  const status = data.status;
+  text("running", "运行状态 · " + (status.running ? "运行中" : "已停止"));
+  find("delay").hidden = !status.offDelayRemaining;
+  text("delay", status.offDelayRemaining + " 秒后停机");
+  text("effective", status.effectiveAirflow + "% / " + status.maxAirflow + "%");
+  text("fan-1", status.rpm1 + " RPM · " + data.temperatures[0]);
+  text("fan-2", status.rpm2 + " RPM · " + data.temperatures[1]);
+  text("voltage", data.volts + " · " + (data.protection[0] || "—"));
+  text("protection", (data.protection[1] || "—") + " / " + (data.stalls || "—"));
+  text("toggle-running", status.running ? "停止风扇" : "启动风扇");
+  find("calibration").hidden = status.calibrationState === null;
+  find("calibration-hint").hidden = status.calibrationState !== 1;
+  text("calibrate", (status.calibrationState === 1 ? "取消盖板校准" : "开始盖板校准") + " · " + data.calibrationText);
+}
+
+function paintSlider() {
+  const min = Number(slider.min);
+  const max = Number(slider.max);
+  slider.style.setProperty("--fill", ((slider.value - min) / (max - min) * 100) + "%");
+}
+
+function renderSettings(data) {
+  slider.max = data.airflowMax || 100;
+  slider.value = data.airflow ?? slider.min;
+  text("airflow-value", data.airflow + "%");
+  paintSlider();
+  if (settingButtons.length !== data.rows.length) {
+    settingButtons = data.rows.map((row, index) => {
+      const button = element("button", "state-row setting-picker");
+      button.type = "button";
+      button.setAttribute("aria-haspopup", "dialog");
+      button.append(element("span", "", row.label), element("span"));
+      button.addEventListener("click", () => openPicker(index));
+      return button;
+    });
+    find("settings").replaceChildren(...settingButtons);
+  }
+  data.rows.forEach((row, index) => { settingButtons[index].lastElementChild.textContent = row.display + " ›"; });
+}
+
+function renderPackets(packets) {
+  find("serial-hint").hidden = packets.length > 0;
+  find("packets").replaceChildren(...packets.map((packet) => {
+    const row = element("div", "packet");
+    const head = element("div", "packet-head");
+    head.append(element("span", "", packet.direction === "TX" ? "TX 发送" : "RX 接收"), element("span", "", packet.time));
+    row.append(head, element("span", "packet-text", packet.text));
+    return row;
+  }));
+}
+
+function render(changes) {
+  const data = page.data;
+  if ("tab" in changes) {
+    for (const tab of tabs) {
+      const selected = tab.dataset.tab === data.tab;
+      tab.classList.toggle("selected", selected);
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      find(tab.dataset.tab).hidden = !selected;
+    }
+  }
+  if ("connected" in changes || "scanning" in changes || "connecting" in changes || "message" in changes || "devices" in changes) {
+    const connection = data.scanning ? "正在搜索附近的风扇…" : data.message;
+    if (find("connection").textContent !== connection) text("connection", connection);
+    document.querySelector(".dot").classList.toggle("online", data.connected);
+    searchAction.classList.toggle("primary", !data.connected && !data.scanning);
+    searchAction.disabled = data.connecting;
+    searchAction.classList.toggle("loading", data.connecting);
+    searchAction.textContent = data.connected ? "断开连接" : data.scanning ? "停止搜索" : "搜索设备";
+    find("search-hint").hidden = data.devices.length > 0;
+    text("search-hint", data.scanning ? "正在查找设备…" : "暂无扫描结果");
+    find("control-empty").hidden = data.connected;
+    find("control-live").hidden = !data.connected;
+  }
+  if ("error" in changes) {
+    text("error", data.error);
+    find("error").hidden = !data.error;
+  }
+  if ("devices" in changes) renderDevices(data.devices);
+  if ("status" in changes && data.status) renderStatus(data);
+  if ("rows" in changes) renderSettings(data);
+  if ("packets" in changes) renderPackets(data.packets);
+  if ("busy" in changes || "rows" in changes || "connected" in changes) {
+    for (const control of [slider, find("toggle-running"), find("calibrate"), ...settingButtons]) control.disabled = data.busy;
+    if (!data.connected && picker.open) picker.close();
+  }
+}
+
+function openPicker(index) {
+  const row = page.data.rows[index];
+  pickerIndex = index;
+  picker.setAttribute("aria-label", row.label);
+  pickerOptions.setAttribute("aria-label", row.label);
+  pickerOptions.replaceChildren(...row.options.map((option, optionIndex) => {
+    const label = element("label", "picker-option");
+    const choice = element("input");
+    choice.type = "radio";
+    choice.name = "setting";
+    choice.value = String(optionIndex);
+    choice.checked = optionIndex === Math.max(0, row.index);
+    label.append(choice, element("span", "", option));
+    return label;
+  }));
+  picker.showModal();
+  const selected = pickerOptions.querySelector("input:checked");
+  centerChoice(selected);
+  selected.focus({ preventScroll: true });
+}
+
+function centerChoice(choice) {
+  pickerOptions.scrollTop = Number(choice.value) * choice.closest("label").offsetHeight;
+}
+
+function centeredChoice() {
+  const rows = pickerOptions.children;
+  const index = Math.round(pickerOptions.scrollTop / rows[0].offsetHeight);
+  return rows[Math.max(0, Math.min(index, rows.length - 1))].querySelector("input");
+}
+
+pickerOptions.addEventListener("change", (event) => centerChoice(event.target));
+pickerOptions.addEventListener("scroll", () => {
+  if (picker.open) centeredChoice().checked = true;
+});
+find("picker-cancel").addEventListener("click", () => picker.close());
+picker.addEventListener("click", (event) => { if (event.target === picker) picker.close(); });
+find("picker-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const selected = centeredChoice();
+  picker.close();
+  if (selected && page.data.connected) {
+    page.changeSetting({ currentTarget: { dataset: { index: pickerIndex } }, detail: { value: selected.value } });
+  }
+});
+
+for (const button of document.querySelectorAll("[data-tab]")) {
+  button.addEventListener("click", (event) => page.switchTab(event));
+}
+find("tab-search").parentElement.addEventListener("keydown", (event) => {
+  const index = tabs.indexOf(event.target);
+  if (index < 0) return;
+  const nextIndex = { ArrowLeft: (index + tabs.length - 1) % tabs.length, ArrowRight: (index + 1) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+  if (nextIndex === undefined) return;
+  event.preventDefault();
+  tabs[nextIndex].click();
+  tabs[nextIndex].focus();
+});
+searchAction.addEventListener("click", () => {
+  if (page.data.connected) page.disconnect();
+  else if (page.data.scanning) {
+    page.stopScan();
+    page.patch({ message: "已停止搜索，请关闭浏览器蓝牙选择窗口" });
+  } else page.scan();
+});
+slider.addEventListener("input", paintSlider);
+slider.addEventListener("change", (event) => page.setAirflow({ detail: { value: event.target.value } }));
+find("toggle-running").addEventListener("click", () => page.toggleRunning());
+find("calibrate").addEventListener("click", () => page.calibrate());
+
+page.setData = (changes) => {
+  Object.assign(page.data, changes);
+  render(changes);
+};
+page.onLoad();
+page.onShow();
+render(page.data);
+if (wx.unsupported()) page.patch({ error: wx.unsupported() });
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && page.client.deviceId) page.onHide();
+  else if (!document.hidden) page.onShow();
+});
+window.addEventListener("pagehide", () => page.onHide());
+window.addEventListener("pageshow", (event) => { if (event.persisted) page.onShow(); });
+</script>
+</body>
+</html>
