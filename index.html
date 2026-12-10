@@ -325,7 +325,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   --line: #dcdee0;
   --line-soft: #ebeced;
   --surface: #f3f4f4;
-  --signal: #f1ef38;
+  --signal: #f0ee3e;
   --signal-edge: #686847;
   --mint: #528494;
   --send: #9a6078;
@@ -334,10 +334,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   --type: "Console Latin", "Console CJK", "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", sans-serif;
   --wide: "Console Wide", "Arial Black", sans-serif;
   --gutter: clamp(22px, 7.1vw, 104px);
+  --axis-inset: clamp(12px, 1.45vw, 21px);
+  --rail-length: 35px;
+  --metric-size: clamp(1.28rem, 2.4vw, 2.06rem);
   --label-gap: 8px;
   --group-gap: clamp(20px, 2.15vw, 32px);
   --zone-gap: clamp(32px, 5.4vw, 80px);
-  --task-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  --task-columns: minmax(0, 1.08fr) minmax(0, .92fr);
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -392,29 +395,29 @@ button:disabled { cursor: default; }
   grid-template-columns: var(--task-columns);
   column-gap: var(--zone-gap);
   align-items: end;
-  min-height: clamp(149px, 14.2vw, 207px);
-  margin-bottom: clamp(22px, 2.6vw, 38px);
+  min-height: clamp(140px, 13.05vw, 190px);
+  margin-bottom: clamp(16px, 1.9vw, 27px);
 }
 .hero::before, .hero::after { content: ""; position: absolute; pointer-events: none; z-index: -1; }
 .hero::before {
   inset: auto 0 0;
-  height: clamp(33px, 4.25vw, 58px);
-  background: linear-gradient(113deg, var(--signal) 0 64%, #e6e7e8 64% 100%);
+  height: clamp(31px, 3.2vw, 46px);
+  background: linear-gradient(113deg, var(--signal) 0 57%, #ebeced 57% 100%);
 }
 .hero::after {
-  inset: 0 0 0 65%;
+  inset: 8% 0 0 64%;
   background: repeating-linear-gradient(135deg, transparent 0 4px, #d6d7da 4px 5px, transparent 5px 8px);
   clip-path: polygon(100% 0, 100% 100%, 2% 100%, 43% 40%, 70% 40%);
   opacity: .66;
 }
-.hero-copy { min-width: 0; padding: 0 0 clamp(15px, 1.8vw, 26px) clamp(12px, 2vw, 29px); }
+.hero-copy { min-width: 0; padding: 0 0 clamp(12px, 1.42vw, 20px) var(--axis-inset); }
 .title {
   position: relative;
   isolation: isolate;
   display: inline-block;
   margin: 0;
   padding: 0 .29em .04em 0;
-  font-size: clamp(46px, 6.4vw, 92px);
+  font-size: clamp(44px, 5.85vw, 84px);
   font-weight: 900;
   line-height: 1.15;
   letter-spacing: -.05em;
@@ -431,14 +434,14 @@ button:disabled { cursor: default; }
 .hero-latin {
   position: relative;
   justify-self: start;
-  margin: 0 0 clamp(16px, 1.9vw, 27px);
+  margin: 0 0 clamp(12px, 1.42vw, 20px) var(--axis-inset);
   color: var(--ink);
   font: 810 clamp(15px, 1.94vw, 28px)/1 var(--wide);
   letter-spacing: -.035em;
 }
 .hero-latin span { display: block; white-space: nowrap; }
 .hero-latin span:last-child {
-  font-size: clamp(42px, 6.25vw, 90px);
+  font-size: clamp(39px, 5.4vw, 77px);
   line-height: .88;
   letter-spacing: -.065em;
 }
@@ -447,14 +450,14 @@ button:disabled { cursor: default; }
   display: block;
   width: 60px;
   height: 3px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   background: linear-gradient(90deg, #b45082 0 21%, #4caab4 21% 43%, var(--signal) 43% 100%);
 }
-body.connected .hero { min-height: 121px; margin-bottom: 16px; }
-body.connected .hero::before { height: 32px; }
+body.connected .hero { min-height: 110px; margin-bottom: 16px; }
+body.connected .hero::before { height: 28px; }
 body.connected .title { font-size: clamp(39px, 4.7vw, 66px); }
 body.connected .hero-copy { padding-bottom: 13px; }
-body.connected .hero-latin { margin-bottom: 14px; font-size: clamp(13px, 1.4vw, 20px); }
+body.connected .hero-latin { margin-bottom: 12px; font-size: clamp(13px, 1.4vw, 20px); }
 body.connected .hero-latin span:last-child { font-size: clamp(27px, 3.9vw, 55px); }
 body.connected .hero-latin::before { margin-bottom: 7px; }
 
@@ -466,7 +469,7 @@ body.connected .hero-latin::before { margin-bottom: 7px; }
   position: relative;
   min-width: 0;
   min-height: 47px;
-  padding: 0 12px;
+  padding: 0 var(--axis-inset);
   gap: 9px;
   border: 0;
   border-radius: 0;
@@ -482,7 +485,7 @@ body.connected .hero-latin::before { margin-bottom: 7px; }
   position: absolute;
   inset: auto 0 -1px;
   height: 3px;
-  background: linear-gradient(95deg, var(--ink) 0 75%, var(--signal) 75% 100%);
+  background: linear-gradient(112deg, var(--ink) 0 76%, var(--signal) 76%);
 }
 
 .tab-icon { position: relative; display: block; flex: 0 0 15px; width: 15px; height: 15px; }
@@ -516,38 +519,49 @@ body.connected .hero-latin::before { margin-bottom: 7px; }
 }
 
 .card { min-width: 0; }
-.section-title { margin: 0 0 14px; font-size: clamp(22px, 2.35vw, 34px); line-height: 1.25; font-weight: 800; letter-spacing: -.037em; }
+.section-title { margin: 0; font-size: clamp(21px, 2.05vw, 30px); line-height: 1.24; font-weight: 800; letter-spacing: -.038em; }
 .hint { margin: 0; color: var(--muted); line-height: 1.65; overflow-wrap: anywhere; }
-.task-grid {
+.task-grid, #control-live {
   display: grid;
   grid-template-columns: var(--task-columns);
   align-items: start;
   gap: var(--zone-gap);
 }
-.task-grid, #control, #serial { margin-top: clamp(26px, 3.2vw, 46px); }
+.task-grid, #control, #serial { margin-top: clamp(26px, 2.9vw, 42px); }
+.module { padding-inline-start: var(--axis-inset); }
+.module-head {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 45px;
+  margin: 0 0 var(--label-gap);
+  padding-top: 13px;
+}
+.module-head::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto calc(-1 * var(--axis-inset));
+  height: 4px;
+  background:
+    linear-gradient(112deg, #34363a 0 71%, var(--signal) 71%) left top / var(--rail-length) 3px no-repeat,
+    linear-gradient(90deg, var(--line) 0 84%, var(--line-soft) 100%) left top / 100% 1px no-repeat;
+}
 .task-pane {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--group-gap);
 }
-.task-copy { min-width: 0; }
-.task-copy .section-title { margin-bottom: var(--label-gap); }
-.scan-results { padding-top: 1px; }
-.scan-header { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; padding-bottom: 9px; border-bottom: 1px solid var(--line); }
-.scan-heading { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 1.03rem; font-weight: 740; }
-.scan-heading::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  flex: none;
-  background: linear-gradient(115deg, transparent 38%, #73777b 39% 53%, transparent 54% 63%, #73777b 64% 78%, transparent 79%);
-}
-.scan-total { display: flex; align-items: baseline; gap: 5px; color: var(--muted); }
-.scan-total > span { font-size: .76rem; }
-.scan-count { font: 700 1.42rem/1 var(--wide); font-variant-numeric: tabular-nums; }
-#search-hint { display: flex; align-items: center; gap: 9px; padding-top: 14px; font-size: .9rem; }
+.task-copy { width: 100%; min-width: 0; }
+#control-empty { width: min(100%, 660px); }
+.scan-total { display: flex; align-items: baseline; flex: none; gap: 5px; color: var(--muted); }
+.scan-total > span { font-size: .77rem; }
+.scan-count { color: var(--ink); font: 700 var(--metric-size)/1 var(--type); font-variant-numeric: tabular-nums; letter-spacing: -.055em; }
+#search-hint { display: flex; align-items: center; gap: 9px; font-size: .93rem; }
 #search-hint::before { content: ""; flex: 0 0 11px; height: 1px; background: #8e9194; }
+#devices:empty { display: none; }
 
 .device-id { color: var(--muted); font-size: .79rem; overflow-wrap: anywhere; }
 #devices .state-row { border-top: 0; border-bottom: 1px solid var(--line-soft); }
@@ -569,7 +583,7 @@ body.connected .hero-latin::before { margin-bottom: 7px; }
 }
 .card button:hover:not(:disabled), .picker-actions button:hover { background: #e4e6e7; }
 .card button.primary, .picker-actions button[type="submit"] { background: #303237; color: var(--white); }
-.card button.primary:hover:not(:disabled), .picker-actions button[type="submit"]:hover { background: #474b52; }
+.card button.primary:hover:not(:disabled), .picker-actions button[type="submit"]:hover { background-color: #474b52; }
 .card button.forward {
   justify-content: space-between;
   min-width: min(199px, 100%);
@@ -584,6 +598,9 @@ body.connected .hero-latin::before { margin-bottom: 7px; }
   height: 12px;
   background: currentColor;
   clip-path: polygon(0 44%, 76% 44%, 62% 13%, 69% 0, 100% 50%, 69% 100%, 62% 87%, 76% 56%, 0 56%);
+}
+.card button.primary.forward {
+  background-image: linear-gradient(112deg, transparent 0 75%, rgb(255 255 255 / 8%) 75%);
 }
 .card button.primary.forward::after { background: var(--signal); }
 .card button:disabled { color: #65686d; background: var(--surface); }
@@ -605,8 +622,6 @@ body.connected .hero-latin::before { margin-bottom: 7px; }
 .error { color: #773c33; background: linear-gradient(95deg, #f7ece8, #fcf8f7 65%, var(--white)); }
 .error:not([hidden]) + .task-grid, .error:not([hidden]) ~ #control, .error:not([hidden]) ~ #serial { margin-top: var(--group-gap); }
 
-#control-live { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); align-items: start; gap: clamp(26px, 5.7vw, 84px); }
-#control-live .section-title { font-size: clamp(21px, 2vw, 28px); }
 .state-row {
   display: flex;
   justify-content: space-between;
@@ -619,8 +634,6 @@ body.connected .hero-latin::before { margin-bottom: 7px; }
 .state-row > :first-child { min-width: 0; }
 .state-row > :last-child { overflow-wrap: anywhere; }
 .state-row > span:last-child { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
-.card-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 14px; }
-.card-heading .section-title { margin-bottom: 0; }
 .run-state { display: inline-flex; align-items: center; gap: 6px; flex: none; color: var(--muted); font-size: .84rem; }
 .run-state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #7c8983; }
 .run-state.active { color: #246449; }
@@ -637,7 +650,7 @@ body.connected .hero-latin::before { margin-bottom: 7px; }
 }
 .state-row.readout > span:last-child, #airflow-value {
   color: var(--ink);
-  font: 700 clamp(1.18rem, 2.55vw, 2.13rem)/1 var(--type);
+  font: 700 var(--metric-size)/1 var(--type);
   font-variant-numeric: tabular-nums;
   letter-spacing: -.05em;
 }
@@ -708,7 +721,7 @@ body.connected .hero-latin::before { margin-bottom: 7px; }
 .packet:first-child { border-top: 1px solid var(--line); }
 .packet-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 12px; color: var(--muted); font-size: .83rem; font-variant-numeric: tabular-nums; }
 .packet-head span:first-child { display: inline-flex; align-items: baseline; gap: 6px; color: var(--ink); font-weight: 680; }
-.packet-head span:first-child::before { content: ""; width: 6px; height: 6px; margin-bottom: .12em; border-radius: 50%; background: var(--mint); }
+.packet-head span:first-child::before { content: ""; width: 7px; height: 6px; margin-bottom: .12em; transform: skewX(-21deg); background: var(--mint); }
 .packet.tx .packet-head span:first-child::before { background: var(--send); }
 .packet-text { overflow-wrap: anywhere; }
 
@@ -758,7 +771,7 @@ dialog::backdrop { background: rgb(27 30 36 / 38%); }
   #settings { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
-  :root { --group-gap: 19px; --zone-gap: 33px; }
+  :root { --axis-inset: 10px; --rail-length: 27px; --group-gap: 18px; --zone-gap: 29px; }
   .masthead-inner { min-height: 56px; }
   .brand-logo { width: 75px; }
   .page-shell { padding-top: 17px; }
@@ -770,14 +783,14 @@ dialog::backdrop { background: rgb(27 30 36 / 38%); }
   }
   .hero::before, body.connected .hero::before { height: 30px; }
   .hero::after { inset-inline-start: 53%; }
-  .hero-copy, body.connected .hero-copy { padding: 0 0 3px 10px; }
+  .hero-copy, body.connected .hero-copy { padding: 0 0 3px var(--axis-inset); }
   .title, body.connected .title { font-size: clamp(37px, 11vw, 63px); }
   body.connected .title { font-size: clamp(32px, 9vw, 45px); }
   .hero-latin, body.connected .hero-latin {
     display: flex;
     align-items: baseline;
     gap: .35em;
-    margin: 0 0 0 10px;
+    margin: 0 0 0 var(--axis-inset);
     padding: 2px 7px 2px 0;
     background: var(--white);
     font-size: clamp(12px, 3.3vw, 17px);
@@ -795,9 +808,7 @@ dialog::backdrop { background: rgb(27 30 36 / 38%); }
   .tab-icon { width: 12px; flex-basis: 12px; }
   .task-grid, #control-live, .packet { grid-template-columns: minmax(0, 1fr); }
   .task-grid, #control, #serial { margin-top: 25px; }
-  .scan-results { padding-top: 0; }
-  .scan-header { padding-bottom: 8px; }
-  #search-hint { padding-top: 10px; }
+  .module-head { min-height: 39px; padding-top: 10px; }
   #search-action, #control-empty button { width: 100%; }
   #control-live { gap: var(--zone-gap); }
   .status-card .primary { width: 100%; }
@@ -825,16 +836,16 @@ dialog::backdrop { background: rgb(27 30 36 / 38%); }
   </div>
   <div id="error" class="banner error" role="alert" hidden></div>
   <section id="search" role="tabpanel" aria-labelledby="tab-search" class="task-grid">
-    <div class="card task-pane">
+    <div class="card module task-pane">
       <div class="task-copy">
-        <h2 class="section-title">附近蓝牙设备</h2>
+        <div class="module-head"><h2 class="section-title">附近蓝牙设备</h2></div>
         <p id="connection" class="hint">请在风扇机身菜单中开启蓝牙</p>
       </div>
       <button id="search-action" class="primary forward" type="button">搜索设备</button>
     </div>
-    <div class="card scan-results">
-      <div class="scan-header">
-        <h2 class="scan-heading">扫描结果</h2>
+    <div class="card module scan-results">
+      <div class="module-head">
+        <h2 class="section-title">扫描结果</h2>
         <div class="scan-total"><output id="scan-count" class="scan-count" aria-label="扫描设备数量">00</output><span aria-hidden="true">台</span></div>
       </div>
       <div aria-live="polite">
@@ -844,16 +855,16 @@ dialog::backdrop { background: rgb(27 30 36 / 38%); }
     </div>
   </section>
   <section id="control" role="tabpanel" aria-labelledby="tab-control" hidden>
-    <div id="control-empty" class="card task-pane">
+    <div id="control-empty" class="card module task-pane">
       <div class="task-copy">
-        <h2 class="section-title">等待设备连接</h2>
+        <div class="module-head"><h2 class="section-title">等待设备连接</h2></div>
         <p class="hint">连接风扇后可查看状态和调整设置。</p>
       </div>
       <button class="forward" type="button" data-tab="search">前往蓝牙搜索</button>
     </div>
     <div id="control-live" hidden>
-      <div class="card status-card">
-        <div class="card-heading">
+      <div class="card module status-card">
+        <div class="module-head">
           <h2 class="section-title">运行状态</h2>
           <span id="running" class="run-state" role="status"></span>
         </div>
@@ -865,8 +876,8 @@ dialog::backdrop { background: rgb(27 30 36 / 38%); }
         <div class="state-row"><span>温度 / 堵转</span><span id="protection"></span></div>
         <button id="toggle-running" class="primary" type="button">启动风扇</button>
       </div>
-      <div class="card settings-card">
-        <h2 class="section-title">风扇设置</h2>
+      <div class="card module settings-card">
+        <div class="module-head"><h2 class="section-title">风扇设置</h2></div>
         <div class="state-row"><label for="airflow">设定风量</label><span id="airflow-value"></span></div>
         <input id="airflow" class="slider" type="range" min="10" max="100">
         <div class="range-bounds" aria-hidden="true"><span id="airflow-min"></span><span id="airflow-max"></span></div>
@@ -876,8 +887,8 @@ dialog::backdrop { background: rgb(27 30 36 / 38%); }
       </div>
     </div>
   </section>
-  <section id="serial" role="tabpanel" aria-labelledby="tab-serial" class="card" hidden>
-    <h2 class="section-title">串口通信记录</h2>
+  <section id="serial" role="tabpanel" aria-labelledby="tab-serial" class="card module" hidden>
+    <div class="module-head"><h2 class="section-title">串口通信记录</h2></div>
     <p id="serial-hint" class="hint">连接风扇后，这里会显示发送的命令和风扇回复。</p>
     <div id="packets"></div>
   </section>
